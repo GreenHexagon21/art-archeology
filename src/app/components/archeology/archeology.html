@@ -1,1 +1,13 @@
 
+<input 
+  type="file" 
+  webkitdirectory 
+  directory 
+  multiple 
+  (change)="onFolderSelected($event)" 
+/>
+@if (files.length > 0) {
+    @for (item of files; track $index) {
+        <p>a</p>
+    }
+}
