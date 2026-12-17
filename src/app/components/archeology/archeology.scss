@@ -17,15 +17,15 @@
 }
 
 .tile {
-    width: 5rem;
-    height: 5rem;
+    width: 10rem;
+    height: 10rem;
     background-color: transparent;
     border: solid brown 1px;
 
     img {
         position: relative;
         z-index: 2;
-        width: 3rem;
+        width: 6rem;
         user-drag: none;
         user-select: none;
         -moz-user-select: none;
@@ -36,9 +36,9 @@
 }
 
 .tile-box {
-    position: fixed;
-     width: 5rem;
-    height: 5rem;
+    position: absolute;
+     width: 10rem;
+    height: 10rem;
     background-color: rgb(86, 50, 0);
 
 }

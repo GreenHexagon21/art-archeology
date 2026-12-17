@@ -62,6 +62,7 @@ export class Archeology implements OnDestroy {
       value: Math.floor(Math.random() * 100 + 1) * this.gameGlobals.level,
       rarity: undefined,
       info: undefined,
+      randomPosistion: {xOffset:  Math.floor(Math.random() * 30), yOffset: Math.floor(Math.random() * 40),  rotation: Math.floor(Math.random() * 360)}
     };
 
     return artifact;

@@ -1,3 +1,5 @@
+import { RandomPosition } from "./random-position";
+
 export interface Artifact {
     imageSrc: string;
     effects: Array<string> | undefined;
@@ -5,4 +7,5 @@ export interface Artifact {
     value: number;
     rarity: string | undefined;
     info: string | undefined;
+    randomPosistion: RandomPosition 
 }

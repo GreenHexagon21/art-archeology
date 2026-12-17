@@ -7,11 +7,15 @@
     <div class="row">
         @for (tile of tileRow; track $index) {
         <div (click)="onTileClick(tile)" [style.border-color]="tile.artefact ? 'brown':'black'" class="tile">
-            <div [style.opacity]="(10 * tile.layers) / 100"  class="tile-box">
+            <div [style.opacity]="(10 * tile.layers) / 100" class="tile-box">
 
             </div>
             @if (tile.artefact?.length && tile.artefactLayers?.length) {
-            <img [style.opacity]="tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0]+2 ? 1 : 0 : 0"  [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" />
+            <img [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
+                [style.left]="tile.artefact[0].randomPosistion.xOffset+'px' "
+                [style.rotate]="tile.artefact[0].randomPosistion.rotation+'deg'"
+                [style.opacity]="tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0]+2 ? 1 : 0 : 0"
+                [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" />
             }
 
         </div>
