@@ -1,1 +1,6 @@
-export interface TestPit {}
+import { TestPitTile } from "./test-pit-tile";
+
+export interface TestPit {
+    tiles: TestPitTile[][];
+
+}

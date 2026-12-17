@@ -1,8 +1,8 @@
 export interface Artifact {
     imageSrc: string;
-    effects: Array<string>;
-    artist: string;
+    effects: Array<string> | undefined;
+    artist: string | undefined;
     value: number;
-    rarity: string;
-    info: string;
+    rarity: string | undefined;
+    info: string | undefined;
 }

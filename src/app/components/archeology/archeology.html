@@ -1,13 +1,17 @@
 
-<input 
-  type="file" 
-  webkitdirectory 
-  directory 
-  multiple 
-  (change)="onFolderSelected($event)" 
-/>
-@if (files.length > 0) {
-    @for (item of files; track $index) {
-        <p>a</p>
+    <input type="file" webkitdirectory directory multiple (change)="onFolderSelected($event)" />
+
+
+    @if (files.length > 0) {
+    <div class="pit">
+        @for (tileRow of testPit.tiles; track $index) {
+        <div class="row">
+            @for (tile of tileRow; track $index) {
+            <div [style.opacity]="(10*tile.layers)/100" (click)="onTileClick(tile)" class="tile">
+
+            </div>
+            }
+        </div>
+        }
+    </div>
     }
-}

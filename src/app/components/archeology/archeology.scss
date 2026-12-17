@@ -1,0 +1,13 @@
+.pit {
+    background-color: rgb(40, 16, 0);
+    width: fit-content;
+}
+.row {
+    display: flex;
+}
+.tile {
+    width: 5rem;
+    height: 5rem;
+    background-color: rgb(86, 50, 0);
+    border: solid brown 1px;
+}
