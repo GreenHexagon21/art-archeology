@@ -11,6 +11,8 @@ import { TestPit } from '../../shared/interfaces/test-pit';
   templateUrl: './archeology.html',
 })
 export class Archeology implements OnDestroy {
+
+  private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
   gameGlobals: GameGlobals = {
     level: 1,
     siteRichness: 0.1,
@@ -27,6 +29,17 @@ export class Archeology implements OnDestroy {
   };
 
   files: File[] = [];
+
+    constructor(
+  ) {
+    this.clickAudio.preload = 'auto';
+  }
+  play(audio: HTMLAudioElement): void {
+    audio.currentTime = 0;
+    audio.play().catch(err => {
+      console.error('Audio playback failed:', err);
+    });
+  }
 
   // Keep track of generated URLs so we can release them.
   private imageUrls: string[] = [];
@@ -51,6 +64,7 @@ export class Archeology implements OnDestroy {
       tile.clickCount = 0;
       tile.layers -= 1;
     }
+    this.play(this.clickAudio);
     console.log(tile);
   }
 
