@@ -19,6 +19,7 @@ export class Archeology implements OnDestroy {
     seed: '',
     gridResolution: 5,
     numberOfLayers: 10,
+    guaranteedArtifacts: 1,
   };
 
   testPit: TestPit = {
@@ -50,11 +51,40 @@ export class Archeology implements OnDestroy {
       tile.clickCount = 0;
       tile.layers -= 1;
     }
-    console.log(tile)
+    console.log(tile);
+  }
+
+  createArtifact(imageSrc: string): Artifact {
+    const artifact: Artifact = {
+      imageSrc,
+      effects: undefined,
+      artist: undefined,
+      value: Math.floor(Math.random() * 100 + 1) * this.gameGlobals.level,
+      rarity: undefined,
+      info: undefined,
+    };
+
+    return artifact;
+  }
+
+  createTestPitTile(artifact: Artifact | undefined): TestPitTile {
+    const tile: TestPitTile = {
+      artefact: artifact ? [artifact] : undefined,
+      hardness: this.gameGlobals.level * 5,
+      layers: 10,
+      textureSrc: undefined,
+      artefactLayers: artifact
+        ? [Math.floor(Math.random() * this.gameGlobals.numberOfLayers + 1)]
+        : undefined,
+      clickCount: 0,
+    };
+
+    return tile;
   }
 
   onFolderSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
+    let artifactCount = 0;
 
     if (!input.files) return;
 
@@ -83,43 +113,39 @@ export class Archeology implements OnDestroy {
 
       for (let j = 0; j < this.gameGlobals.gridResolution; j++) {
         if (Math.random() < this.gameGlobals.siteRichness) {
+          artifactCount++;
           const fileIndex = Math.floor(Math.random() * imageSources.length);
           const imageSrc = imageSources[fileIndex];
 
-          const artifact: Artifact = {
-            imageSrc: imageSrc,
-            effects: undefined,
-            artist: undefined,
-            value: Math.floor(Math.random() * 100 + 1) * this.gameGlobals.level,
-            rarity: undefined,
-            info: undefined,
-          };
+          const artifact: Artifact = this.createArtifact(imageSrc);
 
-          const tile: TestPitTile = {
-            artefact: [artifact],
-            hardness: this.gameGlobals.level * 5,
-            layers: 10,
-            textureSrc: undefined,
-            artefactLayers: [Math.floor(Math.random() * this.gameGlobals.numberOfLayers + 1)],
-            clickCount: 0,
-          };
+          const tile: TestPitTile = this.createTestPitTile(artifact);
 
           tileRow.push(tile);
         } else {
-          const tile: TestPitTile = {
-            artefact: undefined,
-            hardness: this.gameGlobals.level * 5,
-            layers: this.gameGlobals.numberOfLayers,
-            textureSrc: undefined,
-            artefactLayers: undefined,
-            clickCount: 0,
-          };
+          const tile: TestPitTile = this.createTestPitTile(undefined);
 
           tileRow.push(tile);
         }
       }
 
       tiles.push(tileRow);
+    }
+
+    while (artifactCount < this.gameGlobals.guaranteedArtifacts) {
+      const row = Math.floor(Math.random() * tiles.length);
+      const col = Math.floor(Math.random() * tiles[row].length);
+      const tile = tiles[row][col];
+
+      if (!tile.artefact) {
+        const fileIndex = Math.floor(Math.random() * imageSources.length);
+        const artifact = this.createArtifact(imageSources[fileIndex]);
+
+        tile.artefact = [artifact];
+        tile.artefactLayers = [Math.floor(Math.random() * this.gameGlobals.numberOfLayers + 1)];
+
+        artifactCount++;
+      }
     }
 
     this.testPit.tiles = tiles;

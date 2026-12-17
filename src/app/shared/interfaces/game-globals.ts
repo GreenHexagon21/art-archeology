@@ -6,4 +6,5 @@ export interface GameGlobals {
     seed: string;
     gridResolution: number;
     numberOfLayers: number;
+    guaranteedArtifacts: number;
 }

@@ -7,6 +7,15 @@
     display: flex;
 }
 
+.turf {
+    position: absolute;
+    width: 26rem;
+    height: 26rem;
+    background-color: green;
+    opacity: 0;
+
+}
+
 .tile {
     width: 5rem;
     height: 5rem;

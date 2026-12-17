@@ -2,10 +2,11 @@
 
 @if (files.length > 0) {
 <div class="pit">
+    <div class="turf"></div>
     @for (tileRow of testPit.tiles; track $index) {
     <div class="row">
         @for (tile of tileRow; track $index) {
-        <div (click)="onTileClick(tile)" class="tile">
+        <div (click)="onTileClick(tile)" [style.border-color]="tile.artefact ? 'brown':'black'" class="tile">
             <div [style.opacity]="(10 * tile.layers) / 100"  class="tile-box">
 
             </div>
