@@ -2,12 +2,34 @@
     background-color: rgb(40, 16, 0);
     width: fit-content;
 }
+
 .row {
     display: flex;
 }
+
 .tile {
     width: 5rem;
     height: 5rem;
-    background-color: rgb(86, 50, 0);
+    background-color: transparent;
     border: solid brown 1px;
+
+    img {
+        position: relative;
+        z-index: 2;
+        width: 3rem;
+        user-drag: none;
+        user-select: none;
+        -moz-user-select: none;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+    }
+}
+
+.tile-box {
+    position: fixed;
+     width: 5rem;
+    height: 5rem;
+    background-color: rgb(86, 50, 0);
+
 }

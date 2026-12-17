@@ -50,6 +50,7 @@ export class Archeology implements OnDestroy {
       tile.clickCount = 0;
       tile.layers -= 1;
     }
+    console.log(tile)
   }
 
   onFolderSelected(event: Event): void {

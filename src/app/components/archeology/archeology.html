@@ -5,10 +5,14 @@
     @for (tileRow of testPit.tiles; track $index) {
     <div class="row">
         @for (tile of tileRow; track $index) {
-        <div [style.opacity]="(10 * tile.layers) / 100" (click)="onTileClick(tile)" class="tile">
-            @if (tile.artefact?.length) {
-            <img [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" />
+        <div (click)="onTileClick(tile)" class="tile">
+            <div [style.opacity]="(10 * tile.layers) / 100"  class="tile-box">
+
+            </div>
+            @if (tile.artefact?.length && tile.artefactLayers?.length) {
+            <img [style.opacity]="tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0]+2 ? 1 : 0 : 0"  [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" />
             }
+
         </div>
         }
     </div>
