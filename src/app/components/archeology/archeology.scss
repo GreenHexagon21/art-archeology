@@ -17,15 +17,20 @@
 }
 
 .tile {
+    position: relative;
     width: 10rem;
     height: 10rem;
     background-color: transparent;
     border: solid brown 1px;
 
+
     img {
         position: relative;
-        z-index: 2;
+
         width: 6rem;
+
+        transition: all 0.5s ease-in-out;
+
         user-drag: none;
         user-select: none;
         -moz-user-select: none;
@@ -33,6 +38,14 @@
         -webkit-user-select: none;
         -ms-user-select: none;
     }
+}
+.is-lifted {
+    rotate: 0deg !important;
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 50% !important;
+    transform: translate(-50%, -50%);
 }
 
 .tile-box {

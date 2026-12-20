@@ -11,7 +11,6 @@ import { TestPit } from '../../shared/interfaces/test-pit';
   templateUrl: './archeology.html',
 })
 export class Archeology implements OnDestroy {
-
   private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
   gameGlobals: GameGlobals = {
     level: 1,
@@ -30,13 +29,12 @@ export class Archeology implements OnDestroy {
 
   files: File[] = [];
 
-    constructor(
-  ) {
+  constructor() {
     this.clickAudio.preload = 'auto';
   }
   play(audio: HTMLAudioElement): void {
     audio.currentTime = 0;
-    audio.play().catch(err => {
+    audio.play().catch((err) => {
       console.error('Audio playback failed:', err);
     });
   }
@@ -65,7 +63,23 @@ export class Archeology implements OnDestroy {
       tile.layers -= 1;
     }
     this.play(this.clickAudio);
+    if (tile.artefact && tile.artefactLayers) {
+      if (tile.layers == tile.artefactLayers[0]) {
+        //add event listener to tile img
+      }
+    }
     console.log(tile);
+  }
+  liftArtifact(tile: TestPitTile) {
+    if (tile.artefact) {
+      console.log(tile.artefact[0]);
+      if (tile.artefact[0].isLifted) {
+        tile.artefact[0].isLifted = false;
+        tile.artefact.pop();
+      } else {
+        tile.artefact[0].isLifted = true;
+      }
+    }
   }
 
   createArtifact(imageSrc: string): Artifact {
@@ -76,7 +90,12 @@ export class Archeology implements OnDestroy {
       value: Math.floor(Math.random() * 100 + 1) * this.gameGlobals.level,
       rarity: undefined,
       info: undefined,
-      randomPosistion: {xOffset:  Math.floor(Math.random() * 30), yOffset: Math.floor(Math.random() * 40),  rotation: Math.floor(Math.random() * 360)}
+      randomPosistion: {
+        xOffset: Math.floor(Math.random() * 30),
+        yOffset: Math.floor(Math.random() * 40),
+        rotation: Math.floor(Math.random() * 360),
+      },
+      isLifted: false,
     };
 
     return artifact;

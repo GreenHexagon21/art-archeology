@@ -7,5 +7,6 @@ export interface Artifact {
     value: number;
     rarity: string | undefined;
     info: string | undefined;
-    randomPosistion: RandomPosition 
+    randomPosistion: RandomPosition;
+    isLifted: boolean;
 }
