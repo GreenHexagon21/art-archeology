@@ -13,7 +13,7 @@
 
             </div>
             @if (tile.artefact?.length && tile.artefactLayers?.length) {
-            <img [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
+            <img #getElementHeight [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
                 [style.left]="tile.artefact[0].randomPosistion.xOffset+'px' "
                 [style.rotate]="tile.artefact[0].randomPosistion.rotation+'deg'"
                 [style.opacity]="tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0]+2 ? 1/(tile.layers-tile.artefactLayers[0]+1) : 0 : 0"
@@ -22,8 +22,8 @@
                 [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
                 [class.is-lifted]="tile.artefact[0].isLifted" (click)="liftArtifact(tile)" />
                 @if (tile.artefact[0].isLifted) {
-                    <div class="artifact-stats">
-                        Test
+                    <div [style.height.px]="getElementHeight.offsetHeight + 100" [style.width.px]="getElementHeight.offsetWidth + 100" class="artifact-stats">
+                        Test {{ getElementHeight.offsetHeight }}
                     </div>
                 }
             }
