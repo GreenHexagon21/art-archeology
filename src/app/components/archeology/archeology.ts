@@ -12,6 +12,7 @@ import { TestPit } from '../../shared/interfaces/test-pit';
 })
 export class Archeology implements OnDestroy {
   private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
+  private readonly liftAudio = new Audio('/assets/sounds/pickup.wav');
   gameGlobals: GameGlobals = {
     level: 1,
     siteRichness: 0.1,
@@ -31,6 +32,7 @@ export class Archeology implements OnDestroy {
 
   constructor() {
     this.clickAudio.preload = 'auto';
+    this.liftAudio.preload = 'auto';
   }
   play(audio: HTMLAudioElement): void {
     audio.currentTime = 0;
@@ -77,6 +79,7 @@ export class Archeology implements OnDestroy {
         tile.artefact[0].isLifted = false;
         tile.artefact.pop();
       } else {
+        this.play(this.liftAudio);
         tile.artefact[0].isLifted = true;
       }
     }

@@ -21,6 +21,11 @@
                 [style.z-index]="tile.artefact[0].isLifted ? 20 : 2 "
                 [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
                 [class.is-lifted]="tile.artefact[0].isLifted" (click)="liftArtifact(tile)" />
+                @if (tile.artefact[0].isLifted) {
+                    <div class="artifact-stats">
+                        Test
+                    </div>
+                }
             }
 
         </div>
