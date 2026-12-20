@@ -3,31 +3,42 @@
 @if (files.length > 0) {
 <div class="pit">
     <div class="turf"></div>
+
     @for (tileRow of testPit.tiles; track $index) {
     <div class="row">
         @for (tile of tileRow; track $index) {
         <div (click)="onTileClick(tile)"
-            [style.z-index]="tile.artefact?.[0]?.isLifted ? 9999 : tile.artefact && tile.artefactLayers ? tile.layers < tile.artefactLayers[0] + 2 ? 1 : 3 : 3"
-            [style.border-color]="tile.artefact ? 'brown':'black'" class="tile">
-            <div [style.opacity]="(10 * tile.layers) / 100" class="tile-box">
+            [style.z-index]=" tile.artefact?.[0]?.isLifted ? 9999 : tile.artefact && tile.artefactLayers ? tile.layers < tile.artefactLayers[0] + 2 ? 1 : 3 : 3"
+            [style.border-color]="tile.artefact ? 'brown' : 'black'" class="tile">
+            <div [style.opacity]="(10 * tile.layers) / 100" class="tile-box"></div>
 
-            </div>
             @if (tile.artefact?.length && tile.artefactLayers?.length) {
-            <img #getElementHeight [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
-                [style.left]="tile.artefact[0].randomPosistion.xOffset+'px' "
-                [style.rotate]="tile.artefact[0].randomPosistion.rotation+'deg'"
-                [style.opacity]="tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0]+2 ? 1/(tile.layers-tile.artefactLayers[0]+1) : 0 : 0"
+            <div class="artifact-image" 
+                [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
+                [style.left]="tile.artefact[0].randomPosistion.xOffset + 'px'"
+                [style.rotate]="tile.artefact[0].randomPosistion.rotation + 'deg'"
+                [style.z-index]="tile.artefact[0].isLifted ? 9999 : 2" [class.is-lifted]="tile.artefact[0].isLifted">
+                <img 
+                [style.opacity]=" tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0] + 2 ? 1 / (tile.layers - tile.artefactLayers[0] + 1) : 0 : 0" 
+                [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'" 
                 [src]="tile.artefact[0].imageSrc" alt="Discovered artefact"
-                [style.z-index]="tile.artefact[0].isLifted ? 20 : 2 "
-                [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
-                [class.is-lifted]="tile.artefact[0].isLifted" (click)="liftArtifact(tile)" />
-                @if (tile.artefact[0].isLifted) {
-                    <div [style.height.px]="getElementHeight.offsetHeight + 100" [style.width.px]="getElementHeight.offsetWidth + 100" class="artifact-stats">
-                        Test {{ getElementHeight.offsetHeight }}
-                    </div>
-                }
-            }
+                    (click)="liftArtifact(tile)" />
 
+                @if (tile.artefact[0].isLifted) {
+                <div class="artifact-stats">
+                    <h2>Artifact discovered!</h2>
+                    <p>Value: {{ tile.artefact[0].value }}</p>
+                    <p>
+                        Rarity:
+                        {{ tile.artefact[0].rarity || 'Unknown' }}
+                    </p>
+                    <p>
+                        {{ tile.artefact[0].info || 'No information available.' }}
+                    </p>
+                </div>
+                }
+            </div>
+            }
         </div>
         }
     </div>
