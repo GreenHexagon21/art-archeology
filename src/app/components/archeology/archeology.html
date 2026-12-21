@@ -13,28 +13,43 @@
             <div [style.opacity]="(10 * tile.layers) / 100" class="tile-box"></div>
 
             @if (tile.artefact?.length && tile.artefactLayers?.length) {
-            <div class="artifact-image" 
-                [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
+            <div class="artifact-image" [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
                 [style.left]="tile.artefact[0].randomPosistion.xOffset + 'px'"
                 [style.rotate]="tile.artefact[0].randomPosistion.rotation + 'deg'"
                 [style.z-index]="tile.artefact[0].isLifted ? 9999 : 2" [class.is-lifted]="tile.artefact[0].isLifted">
-                <img 
-                [style.opacity]=" tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0] + 2 ? 1 / (tile.layers - tile.artefactLayers[0] + 1) : 0 : 0" 
-                [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'" 
-                [src]="tile.artefact[0].imageSrc" alt="Discovered artefact"
-                    (click)="liftArtifact(tile)" />
+                <img [style.opacity]=" tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0] + 2 ? 1 / (tile.layers - tile.artefactLayers[0] + 1) : 0 : 0"
+                    [style.pointer-events]="tile.artefact[0].isLifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
+                    [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" (click)="liftArtifact(tile)" />
 
                 @if (tile.artefact[0].isLifted) {
                 <div class="artifact-stats">
                     <h2>Artifact discovered!</h2>
-                    <p>Value: {{ tile.artefact[0].value }}</p>
-                    <p>
-                        Rarity:
-                        {{ tile.artefact[0].rarity || 'Unknown' }}
-                    </p>
-                    <p>
-                        {{ tile.artefact[0].info || 'No information available.' }}
-                    </p>
+                    <div class="stats-columns">
+                        <div class="stats-flex">
+                            <div>
+                                <p>
+                                    Value: {{ tile.artefact[0].value }}
+                                </p>
+                                <p>
+                                    Rarity: {{ tile.artefact[0].rarity || 'Unknown' }}
+                                </p>
+                            </div>
+                            <div>
+                                <p>
+                                    Info: {{ tile.artefact[0].info}}
+                                </p>
+                                <p>
+                                    Source: {{ tile.artefact[0].info}}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="stats-buttons">
+                            <button>Collect</button>
+                            <button>Research</button>
+                            <button>Deep Storage</button>
+                        </div>
+                    </div>
+
                 </div>
                 }
             </div>

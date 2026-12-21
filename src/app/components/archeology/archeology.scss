@@ -73,7 +73,8 @@
 
 .artifact-stats {
     position: absolute;
-    inset: -50px;
+    inset: -2rem;
+    top: -10rem;
 
     z-index: 1;
 
@@ -81,4 +82,19 @@
     padding: 1rem;
 
     pointer-events: none;
+    h2 {
+        margin: 0;
+    }
+    .stats-flex {
+        display: flex;
+        gap: 1rem;
+    }
+    .stats-columns {
+        display: flex;
+        justify-content: space-between;
+    }
+    .stats-buttons {
+        display: flex;
+        flex-direction: column;
+    }
 }
