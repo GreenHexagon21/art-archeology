@@ -135,7 +135,7 @@ export class Archeology implements OnDestroy {
       return url;
     });
 
-    //const tiles: TestPitTile[][] = [];
+    this.gameGlobalsService.gameGlobals.currentPit.tiles = [];
 
     for (let i = 0; i < this.gameGlobalsService.gameGlobals.gridResolution; i++) {
       const tileRow: TestPitTile[] = [];
