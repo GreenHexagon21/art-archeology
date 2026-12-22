@@ -1,3 +1,6 @@
+import { TestPit } from "./test-pit";
+
+
 export interface GameGlobals {
     level: number;
     siteRichness: number;
@@ -7,4 +10,5 @@ export interface GameGlobals {
     gridResolution: number;
     numberOfLayers: number;
     guaranteedArtifacts: number;
+    currentPit: TestPit;
 }

@@ -1,8 +1,10 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { TestPitTile } from '../../shared/interfaces/test-pit-tile';
 import { GameGlobals } from '../../shared/interfaces/game-globals';
 import { Artifact } from '../../shared/interfaces/artifact';
 import { TestPit } from '../../shared/interfaces/test-pit';
+import { TileStates } from '../../shared/enums/tile-states';
+import { Globals } from '../../shared/services/globals';
 
 @Component({
   imports: [],
@@ -13,20 +15,8 @@ import { TestPit } from '../../shared/interfaces/test-pit';
 export class Archeology implements OnDestroy {
   private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
   private readonly liftAudio = new Audio('/assets/sounds/pickup.wav');
-  gameGlobals: GameGlobals = {
-    level: 1,
-    siteRichness: 0.1,
-    insightPoints: 0,
-    funding: 100,
-    seed: '',
-    gridResolution: 5,
-    numberOfLayers: 10,
-    guaranteedArtifacts: 1,
-  };
-
-  testPit: TestPit = {
-    tiles: [],
-  };
+  gameGlobalsService = inject(Globals)
+  protected readonly TileStates = TileStates;
 
   files: File[] = [];
 
@@ -41,11 +31,10 @@ export class Archeology implements OnDestroy {
     });
   }
 
-  // Keep track of generated URLs so we can release them.
   private imageUrls: string[] = [];
 
   ngOnInit() {
-    this.gameGlobals.seed = Math.floor(Math.random() * 10000 + 1).toString();
+    this.gameGlobalsService.gameGlobals.seed = Math.floor(Math.random() * 10000 + 1).toString();
   }
 
   ngOnDestroy(): void {
@@ -75,12 +64,15 @@ export class Archeology implements OnDestroy {
   liftArtifact(tile: TestPitTile) {
     if (tile.artefact) {
       console.log(tile.artefact[0]);
-      if (tile.artefact[0].isLifted) {
-        tile.artefact[0].isLifted = false;
-        tile.artefact.pop();
+      if (tile.artefact[0].state == TileStates.Lifted) {
+        tile.artefact[0].state = TileStates.Resting;
+        setTimeout(() => {
+          tile.artefact!.pop();
+        }, 500);
+        //tile.artefact.pop();
       } else {
         this.play(this.liftAudio);
-        tile.artefact[0].isLifted = true;
+        tile.artefact[0].state = TileStates.Lifted;
       }
     }
   }
@@ -90,7 +82,7 @@ export class Archeology implements OnDestroy {
       imageSrc,
       effects: undefined,
       artist: undefined,
-      value: Math.floor(Math.random() * 100 + 1) * this.gameGlobals.level,
+      value: Math.floor(Math.random() * 100 + 1) * this.gameGlobalsService.gameGlobals.level,
       rarity: undefined,
       info: undefined,
       randomPosistion: {
@@ -98,7 +90,7 @@ export class Archeology implements OnDestroy {
         yOffset: Math.floor(Math.random() * 40),
         rotation: Math.floor(Math.random() * 360),
       },
-      isLifted: false,
+      state: TileStates.Resting,
     };
 
     return artifact;
@@ -107,11 +99,11 @@ export class Archeology implements OnDestroy {
   createTestPitTile(artifact: Artifact | undefined): TestPitTile {
     const tile: TestPitTile = {
       artefact: artifact ? [artifact] : undefined,
-      hardness: this.gameGlobals.level * 5,
+      hardness: this.gameGlobalsService.gameGlobals.level * 5,
       layers: 10,
       textureSrc: undefined,
       artefactLayers: artifact
-        ? [Math.floor(Math.random() * this.gameGlobals.numberOfLayers + 1)]
+        ? [Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1)]
         : undefined,
       clickCount: 0,
     };
@@ -132,7 +124,7 @@ export class Archeology implements OnDestroy {
     const imageFiles = this.files.filter((file) => file.type.startsWith('image/'));
 
     if (imageFiles.length === 0) {
-      this.testPit.tiles = [];
+      this.gameGlobalsService.gameGlobals.currentPit.tiles = [];
       console.warn('No image files found in the selected folder.');
       return;
     }
@@ -143,13 +135,13 @@ export class Archeology implements OnDestroy {
       return url;
     });
 
-    const tiles: TestPitTile[][] = [];
+    //const tiles: TestPitTile[][] = [];
 
-    for (let i = 0; i < this.gameGlobals.gridResolution; i++) {
+    for (let i = 0; i < this.gameGlobalsService.gameGlobals.gridResolution; i++) {
       const tileRow: TestPitTile[] = [];
 
-      for (let j = 0; j < this.gameGlobals.gridResolution; j++) {
-        if (Math.random() < this.gameGlobals.siteRichness) {
+      for (let j = 0; j < this.gameGlobalsService.gameGlobals.gridResolution; j++) {
+        if (Math.random() < this.gameGlobalsService.gameGlobals.siteRichness) {
           artifactCount++;
           const fileIndex = Math.floor(Math.random() * imageSources.length);
           const imageSrc = imageSources[fileIndex];
@@ -166,25 +158,25 @@ export class Archeology implements OnDestroy {
         }
       }
 
-      tiles.push(tileRow);
+      this.gameGlobalsService.gameGlobals.currentPit.tiles.push(tileRow);
     }
 
-    while (artifactCount < this.gameGlobals.guaranteedArtifacts) {
-      const row = Math.floor(Math.random() * tiles.length);
-      const col = Math.floor(Math.random() * tiles[row].length);
-      const tile = tiles[row][col];
+    while (artifactCount < this.gameGlobalsService.gameGlobals.guaranteedArtifacts) {
+      const row = Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles.length);
+      const col = Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles[row].length);
+      const tile = this.gameGlobalsService.gameGlobals.currentPit.tiles[row][col];
 
       if (!tile.artefact) {
         const fileIndex = Math.floor(Math.random() * imageSources.length);
         const artifact = this.createArtifact(imageSources[fileIndex]);
 
         tile.artefact = [artifact];
-        tile.artefactLayers = [Math.floor(Math.random() * this.gameGlobals.numberOfLayers + 1)];
+        tile.artefactLayers = [Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1)];
 
         artifactCount++;
       }
     }
 
-    this.testPit.tiles = tiles;
+    //this.testPit.tiles = tiles;
   }
 }

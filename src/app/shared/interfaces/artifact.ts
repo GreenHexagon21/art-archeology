@@ -1,3 +1,4 @@
+import { TileStates } from "../enums/tile-states";
 import { RandomPosition } from "./random-position";
 
 export interface Artifact {
@@ -8,5 +9,5 @@ export interface Artifact {
     rarity: string | undefined;
     info: string | undefined;
     randomPosistion: RandomPosition;
-    isLifted: boolean;
+    state: TileStates;
 }
