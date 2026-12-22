@@ -15,7 +15,7 @@ import { Globals } from '../../shared/services/globals';
 export class Archeology implements OnDestroy {
   private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
   private readonly liftAudio = new Audio('/assets/sounds/pickup.wav');
-  gameGlobalsService = inject(Globals)
+  gameGlobalsService = inject(Globals);
   protected readonly TileStates = TileStates;
   isTurfRolled: boolean = false;
 
@@ -62,21 +62,38 @@ export class Archeology implements OnDestroy {
     }
     console.log(tile);
   }
-  liftArtifact(event: Event ,tile: TestPitTile) {
+  liftArtifact(event: Event, tile: TestPitTile) {
     if (tile.artefact) {
       console.log(tile.artefact[0]);
       if (tile.artefact[0].state == TileStates.Lifted) {
-        tile.artefact[0].state = TileStates.ToDeepStorage;
         event.stopPropagation();
-        setTimeout(() => {
-          tile.artefact!.pop();
-        }, 500);
       } else {
         this.play(this.liftAudio);
         tile.artefact[0].state = TileStates.Lifted;
       }
     }
   }
+  handleCollect(tile: TestPitTile) {
+    if (tile.artefact) {
+      if (tile.artefact[0].state == TileStates.Lifted) {
+        tile.artefact[0].state = TileStates.ToCollection;
+        setTimeout(() => {
+          tile.artefact!.pop();
+        }, 500);
+      }
+    }
+  }
+  handleDeepStorage(tile: TestPitTile) {
+    if (tile.artefact) {
+      if (tile.artefact[0].state == TileStates.Lifted) {
+        tile.artefact[0].state = TileStates.ToDeepStorage;
+        setTimeout(() => {
+          tile.artefact!.pop();
+        }, 500);
+      }
+    }
+  }
+  handleResearch(tile: TestPitTile) {}
 
   createArtifact(imageSrc: string): Artifact {
     const artifact: Artifact = {
@@ -100,7 +117,9 @@ export class Archeology implements OnDestroy {
   createTestPitTile(artifact: Artifact | undefined): TestPitTile {
     const tile: TestPitTile = {
       artefact: artifact ? [artifact] : undefined,
-      hardness: this.gameGlobalsService.gameGlobals.level * this.gameGlobalsService.gameGlobals.levelHardness,
+      hardness:
+        this.gameGlobalsService.gameGlobals.level *
+        this.gameGlobalsService.gameGlobals.levelHardness,
       layers: this.gameGlobalsService.gameGlobals.levelLayers,
       textureSrc: undefined,
       artefactLayers: artifact
@@ -164,8 +183,12 @@ export class Archeology implements OnDestroy {
     }
 
     while (artifactCount < this.gameGlobalsService.gameGlobals.guaranteedArtifacts) {
-      const row = Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles.length);
-      const col = Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles[row].length);
+      const row = Math.floor(
+        Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles.length,
+      );
+      const col = Math.floor(
+        Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles[row].length,
+      );
       const tile = this.gameGlobalsService.gameGlobals.currentPit.tiles[row][col];
 
       if (!tile.artefact) {
@@ -173,7 +196,9 @@ export class Archeology implements OnDestroy {
         const artifact = this.createArtifact(imageSources[fileIndex]);
 
         tile.artefact = [artifact];
-        tile.artefactLayers = [Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1)];
+        tile.artefactLayers = [
+          Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1),
+        ];
 
         artifactCount++;
       }

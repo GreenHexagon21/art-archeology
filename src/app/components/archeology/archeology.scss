@@ -13,19 +13,19 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 100%; 
+    height: 100%;
     background-color: green;
     background-image: url('/assets/images/grass.jpg');
     background-size: cover;
-    background-position: top center; 
+    background-position: top center;
     z-index: 100000;
     cursor: pointer;
 }
 
 .turf.is-rolled {
     height: 0%;
-    opacity: 0; 
-    pointer-events: none; 
+    opacity: 0;
+    pointer-events: none;
     transition: height 1.2s ease-in-out, background-size 1.2s ease-in-out, opacity 0.4s ease 1.1s;
 }
 
@@ -49,7 +49,7 @@
     display: inline-block;
     width: 6rem;
 
-    transition: all 0.5s ease-in-out,;
+    transition: all 0.5s ease-in-out, ;
 
     img {
         display: block;
@@ -125,35 +125,58 @@
     padding: 1rem;
 
     pointer-events: none;
+
     h2 {
         margin: 0;
     }
+
     p {
         margin: 0;
     }
+
     .stats-flex {
         display: flex;
         gap: 1rem;
     }
+
     .stats-columns {
         display: flex;
         justify-content: space-between;
         align-items: center;
 
     }
+
     .stats-buttons {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         gap: 0.5rem;
-        
+
         button {
-            border: solid brown 2px;
-            padding: 0.15rem;
-            background-color: beige;
-            font-family: inherit;
-            font-weight: 600;
-            cursor: pointer;
+
+            background-image: url('/assets/images/button.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-color: transparent;
+
+            border: none;
+            outline: none;
             font-size: 1rem;
+
+            color: #3b2916;
+            font-family: inherit;
+            font-weight: bold;
+            padding: 0.65rem 1.4rem;
+            cursor: pointer;
+            transition: transform 0.1s ease, filter 0.15s ease;
+        }
+
+        button:hover {
+            filter: brightness(1.06);
+        }
+
+        button:active {
+            transform: translateY(2px) scale(0.98);
+            filter: brightness(0.94);
         }
     }
 }
