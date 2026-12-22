@@ -74,7 +74,7 @@
     position: fixed !important;
 
     left: 50% !important;
-    top: 50% !important;
+    top: 60% !important;
 
     width: 50vw;
 
@@ -90,9 +90,8 @@
     top: 5% !important;
     opacity: 0;
 
-    width: 5vw;
+    scale: 0.1;
 
-    transform: translate(-50%, -50%);
     rotate: 0deg !important;
 
     z-index: 9999 !important;
@@ -105,9 +104,9 @@
     top: 95% !important;
     opacity: 0;
 
-    width: 5vw;
+    scale: 0.1;
 
-    transform: translate(-50%, -50%);
+
     rotate: 0deg !important;
 
     z-index: 9999 !important;
@@ -151,6 +150,10 @@
             border: solid brown 2px;
             padding: 0.15rem;
             background-color: beige;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
         }
     }
 }
