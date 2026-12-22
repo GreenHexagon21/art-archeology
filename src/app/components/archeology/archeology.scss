@@ -1,4 +1,5 @@
 .pit {
+    position: relative;
     background-color: rgb(40, 16, 0);
     width: fit-content;
 }
@@ -9,10 +10,11 @@
 
 .turf {
     position: absolute;
-    width: 26rem;
-    height: 26rem;
+    inset: 0;
     background-color: green;
-    opacity: 0;
+    z-index: 100000;
+    background-size: cover;
+    background-image: url('/assets/images/grass.jpg') ;
 }
 
 .tile {
@@ -105,7 +107,7 @@
     inset: -2rem;
     top: -11rem;
     background-color: rgb(186, 160, 126);
-    background-image: url('/assets/images/2.jpg');;
+    background-image: url('/assets/images/2.jpg');
     color: rgb(54, 35, 9);
 
     z-index: 1;
