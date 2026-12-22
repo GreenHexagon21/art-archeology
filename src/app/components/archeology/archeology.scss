@@ -70,6 +70,36 @@
     z-index: 9999 !important;
 }
 
+.artifact-image.is-to-collection {
+    position: fixed !important;
+
+    left: 95% !important;
+    top: 5% !important;
+    opacity: 0;
+
+    width: 5vw;
+
+    transform: translate(-50%, -50%);
+    rotate: 0deg !important;
+
+    z-index: 9999 !important;
+}
+
+.artifact-image.is-to-deep-storage {
+    position: fixed !important;
+
+    left: 95% !important;
+    top: 95% !important;
+    opacity: 0;
+
+    width: 5vw;
+
+    transform: translate(-50%, -50%);
+    rotate: 0deg !important;
+
+    z-index: 9999 !important;
+}
+
 
 .artifact-stats {
     position: absolute;

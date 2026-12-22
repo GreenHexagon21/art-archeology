@@ -61,15 +61,15 @@ export class Archeology implements OnDestroy {
     }
     console.log(tile);
   }
-  liftArtifact(tile: TestPitTile) {
+  liftArtifact(event: Event ,tile: TestPitTile) {
     if (tile.artefact) {
       console.log(tile.artefact[0]);
       if (tile.artefact[0].state == TileStates.Lifted) {
-        tile.artefact[0].state = TileStates.Resting;
+        tile.artefact[0].state = TileStates.ToDeepStorage;
+        event.stopPropagation();
         setTimeout(() => {
           tile.artefact!.pop();
         }, 500);
-        //tile.artefact.pop();
       } else {
         this.play(this.liftAudio);
         tile.artefact[0].state = TileStates.Lifted;

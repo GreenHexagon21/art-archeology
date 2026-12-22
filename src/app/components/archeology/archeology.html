@@ -16,12 +16,17 @@
             <div class="artifact-image" [style.top]="tile.artefact[0].randomPosistion.yOffset + 'px'"
                 [style.left]="tile.artefact[0].randomPosistion.xOffset + 'px'"
                 [style.rotate]="tile.artefact[0].randomPosistion.rotation + 'deg'"
-                [style.z-index]="tile.artefact[0].state == TileStates.Lifted ? 9999 : 2" [class.is-lifted]="tile.artefact[0].state == TileStates.Lifted">
+                [style.z-index]="tile.artefact[0].state == TileStates.Lifted ? 9999 : 2"
+                [class.is-lifted]="tile.artefact[0].state == TileStates.Lifted"
+                [class.is-to-collection]="tile.artefact[0].state == TileStates.ToCollection"
+                [class.is-to-deep-storage]="tile.artefact[0].state == TileStates.ToDeepStorage"
+                >
                 <img [style.opacity]=" tile.layers >= tile.artefactLayers[0] ? tile.layers < tile.artefactLayers[0] + 2 ? 1 / (tile.layers - tile.artefactLayers[0] + 1) : 0 : 0"
                     [style.pointer-events]="tile.artefact[0].state == TileStates.Lifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
-                    [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" (click)="liftArtifact(tile)" />
+                    [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" (click)="liftArtifact($event, tile)" />
 
-                @if (tile.artefact[0].state == TileStates.Lifted) {
+                @if (tile.artefact[0].state == TileStates.Lifted || tile.artefact[0].state == TileStates.ToCollection )
+                {
                 <div class="artifact-stats">
                     <h2>Artifact discovered!</h2>
                     <div class="stats-columns">
