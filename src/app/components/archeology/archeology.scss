@@ -66,7 +66,6 @@
 
     transform: translate(-50%, -50%);
     rotate: 0deg !important;
-
     z-index: 9999 !important;
 }
 
@@ -104,15 +103,19 @@
 .artifact-stats {
     position: absolute;
     inset: -2rem;
-    top: -10rem;
+    top: -11rem;
+    background-color: rgb(186, 160, 126);
+    background-image: url('/assets/images/2.jpg');;
+    color: rgb(54, 35, 9);
 
     z-index: 1;
-
-    background-color: aliceblue;
     padding: 1rem;
 
     pointer-events: none;
     h2 {
+        margin: 0;
+    }
+    p {
         margin: 0;
     }
     .stats-flex {
@@ -122,6 +125,8 @@
     .stats-columns {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+
     }
     .stats-buttons {
         display: flex;
@@ -129,7 +134,9 @@
         gap: 0.5rem;
         
         button {
-            
+            border: solid brown 2px;
+            padding: 0.15rem;
+            background-color: beige;
         }
     }
 }
