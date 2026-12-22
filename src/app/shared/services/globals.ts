@@ -6,6 +6,8 @@ import { TestPit } from '../interfaces/test-pit';
 export class Globals {
     private _gameGlobals: GameGlobals = {
         level: 1,
+        levelHardness: 2,
+        levelLayers: 10,
         siteRichness: 0.1,
         insightPoints: 0,
         funding: 100,

@@ -99,8 +99,8 @@ export class Archeology implements OnDestroy {
   createTestPitTile(artifact: Artifact | undefined): TestPitTile {
     const tile: TestPitTile = {
       artefact: artifact ? [artifact] : undefined,
-      hardness: this.gameGlobalsService.gameGlobals.level * 5,
-      layers: 10,
+      hardness: this.gameGlobalsService.gameGlobals.level * this.gameGlobalsService.gameGlobals.levelHardness,
+      layers: this.gameGlobalsService.gameGlobals.levelLayers,
       textureSrc: undefined,
       artefactLayers: artifact
         ? [Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1)]

@@ -25,7 +25,7 @@
                     [style.pointer-events]="tile.artefact[0].state == TileStates.Lifted || tile.layers == tile.artefactLayers[0] ? 'auto' : 'none'"
                     [src]="tile.artefact[0].imageSrc" alt="Discovered artefact" (click)="liftArtifact($event, tile)" />
 
-                @if (tile.artefact[0].state == TileStates.Lifted || tile.artefact[0].state == TileStates.ToCollection )
+                @if (tile.artefact[0].state == TileStates.Lifted || tile.artefact[0].state == TileStates.ToCollection || tile.artefact[0].state == TileStates.ToDeepStorage  )
                 {
                 <div class="artifact-stats">
                     <h2>Artifact discovered!</h2>
