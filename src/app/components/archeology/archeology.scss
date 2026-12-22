@@ -10,11 +10,26 @@
 
 .turf {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%; 
     background-color: green;
-    z-index: 100000;
+    background-image: url('/assets/images/grass.jpg');
     background-size: cover;
-    background-image: url('/assets/images/grass.jpg') ;
+    background-position: top center; 
+    z-index: 100000;
+    cursor: pointer;
+}
+
+.turf.is-rolled {
+    height: 0%;
+    opacity: 0; 
+    pointer-events: none; 
+        transition: 
+        height 1.2s ease-in-out, 
+        background-size 1.2s ease-in-out, 
+        opacity 0.4s ease 1.1s;
 }
 
 .tile {

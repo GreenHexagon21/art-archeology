@@ -14,7 +14,7 @@ export class Globals {
         seed: '',
         gridResolution: 5,
         numberOfLayers: 10,
-        guaranteedArtifacts: 1,
+        guaranteedArtifacts: 3,
         currentPit: { tiles: []}
     };
     public get gameGlobals(): GameGlobals {

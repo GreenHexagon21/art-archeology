@@ -17,6 +17,7 @@ export class Archeology implements OnDestroy {
   private readonly liftAudio = new Audio('/assets/sounds/pickup.wav');
   gameGlobalsService = inject(Globals)
   protected readonly TileStates = TileStates;
+  isTurfRolled: boolean = false;
 
   files: File[] = [];
 
@@ -114,6 +115,7 @@ export class Archeology implements OnDestroy {
   onFolderSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     let artifactCount = 0;
+    this.isTurfRolled = false;
 
     if (!input.files) return;
 

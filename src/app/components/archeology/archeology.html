@@ -2,7 +2,7 @@
 
 @if (files.length > 0) {
 <div class="pit">
-    <div class="turf"></div>
+    <div class="turf" [class.is-rolled]="isTurfRolled"  (click)="isTurfRolled = true"></div>
 
     @for (tileRow of gameGlobalsService.gameGlobals.currentPit.tiles; track $index) {
     <div class="row">
