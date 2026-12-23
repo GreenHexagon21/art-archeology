@@ -43,9 +43,9 @@
                                 <p>
                                     Info: {{ tile.artefact[0].info}}
                                 </p>
-                                <p>
-                                    Source: {{ tile.artefact[0].info}}
-                                </p>
+                                <a [href]="tile.artefact[0].imageSrc">
+                                    Source: {{ tile.artefact[0].imageSrc}}
+                                </a>
                             </div>
                         </div>
                         <div class="stats-buttons">
