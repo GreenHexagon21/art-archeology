@@ -48,7 +48,7 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="stats-buttons">
+                        <div class="stats-buttons" [style.opacity]="tile.artefact[0].state == TileStates.Lifted ? 1 : 0">
                             <button (click)="handleCollect(tile)">Collect</button>
                             <button (click)="handleResearch(tile)">Research</button>
                             <button (click)="handleDeepStorage(tile)">Deep Storage</button>
