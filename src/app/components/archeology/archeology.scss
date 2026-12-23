@@ -1,6 +1,9 @@
 .pit {
     position: relative;
     background-color: rgb(40, 16, 0);
+    background-image: url('/assets/images/stone.jpg');
+    background-size: cover;
+    background-position: top center;
     width: fit-content;
 }
 
