@@ -81,7 +81,7 @@ export class Archeology implements OnDestroy {
         setTimeout(() => {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.artefactHistroy.push(rmvdArtifact!);
-          this.gameGlobalsService.addFunding(rmvdArtifact!.value);
+          this.gameGlobalsService.addFunding( Math.floor( rmvdArtifact!.value/2));
           console.log(this.gameGlobalsService.gameGlobals.funding);
 
         }, 500);
