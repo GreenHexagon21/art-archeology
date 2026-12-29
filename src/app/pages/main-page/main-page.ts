@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { Archeology } from '../../components/archeology/archeology';
+import { Globals } from '../../shared/services/globals';
 
 @Component({
   imports: [Archeology],
@@ -8,4 +9,6 @@ import { Archeology } from '../../components/archeology/archeology';
   styleUrl: './main-page.scss',
   templateUrl: './main-page.html',
 })
-export class MainPage {}
+export class MainPage {
+  gameGlobalsService = inject(Globals);
+}

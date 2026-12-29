@@ -62,6 +62,7 @@ export class Archeology implements OnDestroy {
     }
     console.log(tile);
   }
+
   liftArtifact(event: Event, tile: TestPitTile) {
     if (tile.artefact) {
       console.log(tile.artefact[0]);
@@ -78,7 +79,11 @@ export class Archeology implements OnDestroy {
       if (tile.artefact[0].state == TileStates.Lifted) {
         tile.artefact[0].state = TileStates.ToCollection;
         setTimeout(() => {
-          tile.artefact!.pop();
+          let rmvdArtifact = tile.artefact!.pop();
+          this.gameGlobalsService.gameGlobals.artefactHistroy.push(rmvdArtifact!);
+          this.gameGlobalsService.addFunding(rmvdArtifact!.value);
+          console.log(this.gameGlobalsService.gameGlobals.funding);
+
         }, 500);
       }
     }
@@ -88,12 +93,23 @@ export class Archeology implements OnDestroy {
       if (tile.artefact[0].state == TileStates.Lifted) {
         tile.artefact[0].state = TileStates.ToDeepStorage;
         setTimeout(() => {
-          tile.artefact!.pop();
+          let rmvdArtifact = tile.artefact!.pop();
+          this.gameGlobalsService.gameGlobals.collectedArtefacts.push(rmvdArtifact!);
         }, 500);
       }
     }
   }
-  handleResearch(tile: TestPitTile) {}
+  handleResearch(tile: TestPitTile) {
+    if (tile.artefact) {
+      if (tile.artefact[0].state == TileStates.Lifted) {
+        tile.artefact[0].state = TileStates.ToDeepStorage;
+        setTimeout(() => {
+          let rmvdArtifact = tile.artefact!.pop();
+          this.gameGlobalsService.gameGlobals.reasearchedArtefacts.push(rmvdArtifact!);
+        }, 500);
+      }
+    }
+  }
 
   createArtifact(imageSrc: string): Artifact {
     const artifact: Artifact = {

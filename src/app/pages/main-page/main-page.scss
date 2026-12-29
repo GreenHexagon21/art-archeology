@@ -1,5 +1,16 @@
 .body {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
 
+
+}
+.right-side {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    height: 95vh;
+    padding: 1rem;
+    img {
+        width: 4rem;
+    }
 }
