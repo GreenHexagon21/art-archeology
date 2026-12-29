@@ -15,7 +15,11 @@ export class Globals {
         gridResolution: 5,
         numberOfLayers: 10,
         guaranteedArtifacts: 3,
-        currentPit: { tiles: []}
+        currentPit: { tiles: []},
+        collectedArtefacts: [],
+        storedArtefacts: [],
+        reasearchedArtefacts: [],
+        artefactHistroy: []
     };
     public get gameGlobals(): GameGlobals {
         return this._gameGlobals;

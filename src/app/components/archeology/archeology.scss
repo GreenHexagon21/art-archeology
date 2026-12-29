@@ -151,10 +151,21 @@
 
     }
 
+    .stats-buttons.is-visible {
+        opacity: 1;
+        transition-delay: 0.5s;
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+
     .stats-buttons {
         display: flex;
         flex-direction: row;
         gap: 0.5rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
 
         button {
 

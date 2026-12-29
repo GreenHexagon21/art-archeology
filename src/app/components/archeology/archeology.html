@@ -33,7 +33,7 @@
                         <div class="stats-flex">
                             <div>
                                 <p>
-                                    Value: {{ tile.artefact[0].value }}
+                                    SC Value: {{ tile.artefact[0].value }}
                                 </p>
                                 <p>
                                     Rarity: {{ tile.artefact[0].rarity || 'Unknown' }}
@@ -48,9 +48,9 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="stats-buttons" [style.opacity]="tile.artefact[0].state == TileStates.Lifted ? 1 : 0">
-                            <button (click)="handleCollect(tile)">Collect</button>
-                            <button (click)="handleResearch(tile)">Research</button>
+                        <div class="stats-buttons" [class.is-visible]="tile.artefact[0].state == TileStates.Lifted">
+                            <button (click)="handleCollect(tile)">Appraise</button>
+                            <button (click)="handleResearch(tile)">To Lab</button>
                             <button (click)="handleDeepStorage(tile)">Deep Storage</button>
                         </div>
                     </div>

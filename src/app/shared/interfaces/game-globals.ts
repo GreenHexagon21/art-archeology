@@ -1,3 +1,4 @@
+import { Artifact } from "./artifact";
 import { TestPit } from "./test-pit";
 
 
@@ -13,4 +14,9 @@ export interface GameGlobals {
     numberOfLayers: number;
     guaranteedArtifacts: number;
     currentPit: TestPit;
+    collectedArtefacts: Array<Artifact>;
+    storedArtefacts: Array<Artifact>;
+    reasearchedArtefacts: Array<Artifact>;
+    artefactHistroy: Array<Artifact>;
+
 }
