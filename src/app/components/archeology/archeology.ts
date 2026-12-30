@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnDestroy } from '@angular/core';
 import { TestPitTile } from '../../shared/interfaces/test-pit-tile';
 import { GameGlobals } from '../../shared/interfaces/game-globals';
 import { Artifact } from '../../shared/interfaces/artifact';
@@ -16,6 +16,7 @@ export class Archeology implements OnDestroy {
   private readonly clickAudio = new Audio('/assets/sounds/stone.wav');
   private readonly liftAudio = new Audio('/assets/sounds/pickup.wav');
   gameGlobalsService = inject(Globals);
+  private cdr = inject(ChangeDetectorRef);
   protected readonly TileStates = TileStates;
   isTurfRolled: boolean = false;
 
@@ -60,7 +61,6 @@ export class Archeology implements OnDestroy {
         //add event listener to tile img
       }
     }
-    console.log(tile);
   }
 
   liftArtifact(event: Event, tile: TestPitTile) {
@@ -81,10 +81,12 @@ export class Archeology implements OnDestroy {
         setTimeout(() => {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.artefactHistroy.push(rmvdArtifact!);
-          this.gameGlobalsService.addFunding( Math.floor( rmvdArtifact!.value/2));
-          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts =- 1;
-          console.log(this.gameGlobalsService.gameGlobals.funding);
-
+          this.gameGlobalsService.addFunding(Math.floor(rmvdArtifact!.value / 2));
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts--;
+          console.log(this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts );
+          if (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts == 0) {
+            this.makeNewPit();
+          }
         }, 500);
       }
     }
@@ -96,8 +98,11 @@ export class Archeology implements OnDestroy {
         setTimeout(() => {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.collectedArtefacts.push(rmvdArtifact!);
-          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts =- 1;
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts--;
         }, 500);
+      }
+      if (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts == 0) {
+        this.makeNewPit();
       }
     }
   }
@@ -108,6 +113,10 @@ export class Archeology implements OnDestroy {
         setTimeout(() => {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.reasearchedArtefacts.push(rmvdArtifact!);
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts--;
+          if (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts == 0) {
+            this.makeNewPit();
+          }
         }, 500);
       }
     }
@@ -148,19 +157,12 @@ export class Archeology implements OnDestroy {
 
     return tile;
   }
-
-  onFolderSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    let artifactCount = 0;
+  makeNewPit() {
+    console.log("new p")
     this.isTurfRolled = false;
-
-    if (!input.files) return;
-
-    this.revokeImageUrls();
-
-    this.files = Array.from(input.files);
-
+    
     const imageFiles = this.files.filter((file) => file.type.startsWith('image/'));
+    this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts = 0
 
     if (imageFiles.length === 0) {
       this.gameGlobalsService.gameGlobals.currentPit.tiles = [];
@@ -181,7 +183,8 @@ export class Archeology implements OnDestroy {
 
       for (let j = 0; j < this.gameGlobalsService.gameGlobals.gridResolution; j++) {
         if (Math.random() < this.gameGlobalsService.gameGlobals.siteRichness) {
-          artifactCount++;
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts++;
+          console.log(this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts);
           const fileIndex = Math.floor(Math.random() * imageSources.length);
           const imageSrc = imageSources[fileIndex];
 
@@ -200,7 +203,7 @@ export class Archeology implements OnDestroy {
       this.gameGlobalsService.gameGlobals.currentPit.tiles.push(tileRow);
     }
 
-    while (artifactCount < this.gameGlobalsService.gameGlobals.guaranteedArtifacts) {
+    while (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts < this.gameGlobalsService.gameGlobals.guaranteedArtifacts) {
       const row = Math.floor(
         Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles.length,
       );
@@ -218,11 +221,24 @@ export class Archeology implements OnDestroy {
           Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1),
         ];
 
-        artifactCount++;
+        this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts++;
+        console.log(this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts);
       }
     }
-    this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts = artifactCount
+    this.cdr.detectChanges();
+  }
 
+  onFolderSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+
+    if (!input.files) return;
+
+    this.revokeImageUrls();
+
+    this.files = Array.from(input.files);
+
+    this.makeNewPit()
     //this.testPit.tiles = tiles;
   }
 }
