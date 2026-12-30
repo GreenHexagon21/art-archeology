@@ -48,6 +48,32 @@ export class Archeology implements OnDestroy {
     this.imageUrls = [];
   }
 
+  clickOnTile(tile: TestPitTile) {
+    if (tile.isHovered) {
+      if (this.isTurfRolled) {
+        if (tile.artefact?.[0]) {
+          if (tile.artefact![0].state != TileStates.Lifted) {
+            this.onTileClick(tile);
+          }
+        } else {
+          setTimeout(() => {
+            this.onTileClick(tile);
+            this.clickOnTile(tile);
+          }, 1000);
+        }
+      }
+    }
+  }
+
+  onMouseEnterTile(tile: TestPitTile) {
+    tile.isHovered = true;
+    this.clickOnTile(tile);
+  }
+
+  onMouseExitTile(tile: TestPitTile) {
+    tile.isHovered = false;
+  }
+
   onTileClick(tile: TestPitTile) {
     tile.clickCount += 1;
 
@@ -57,8 +83,9 @@ export class Archeology implements OnDestroy {
     }
     this.play(this.clickAudio);
     if (tile.artefact && tile.artefactLayers) {
-      if (tile.layers == tile.artefactLayers[0]) {
+      if (tile.layers == tile.artefactLayers[0] && tile.clickCount == tile.hardness) {
         //add event listener to tile img
+        this.liftArtifact(new Event('none'), tile);
       }
     }
   }
@@ -83,7 +110,7 @@ export class Archeology implements OnDestroy {
           this.gameGlobalsService.gameGlobals.artefactHistroy.push(rmvdArtifact!);
           this.gameGlobalsService.addFunding(Math.floor(rmvdArtifact!.value / 2));
           this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts--;
-          console.log(this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts );
+          console.log(this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts);
           if (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts == 0) {
             this.makeNewPit();
           }
@@ -153,16 +180,17 @@ export class Archeology implements OnDestroy {
         ? [Math.floor(Math.random() * this.gameGlobalsService.gameGlobals.numberOfLayers + 1)]
         : undefined,
       clickCount: 0,
+      isHovered: false,
     };
 
     return tile;
   }
   makeNewPit() {
-    console.log("new p")
+    console.log('new p');
     this.isTurfRolled = false;
-    
+
     const imageFiles = this.files.filter((file) => file.type.startsWith('image/'));
-    this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts = 0
+    this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts = 0;
 
     if (imageFiles.length === 0) {
       this.gameGlobalsService.gameGlobals.currentPit.tiles = [];
@@ -203,7 +231,10 @@ export class Archeology implements OnDestroy {
       this.gameGlobalsService.gameGlobals.currentPit.tiles.push(tileRow);
     }
 
-    while (this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts < this.gameGlobalsService.gameGlobals.guaranteedArtifacts) {
+    while (
+      this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts <
+      this.gameGlobalsService.gameGlobals.guaranteedArtifacts
+    ) {
       const row = Math.floor(
         Math.random() * this.gameGlobalsService.gameGlobals.currentPit.tiles.length,
       );
@@ -231,14 +262,13 @@ export class Archeology implements OnDestroy {
   onFolderSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
 
-
     if (!input.files) return;
 
     this.revokeImageUrls();
 
     this.files = Array.from(input.files);
 
-    this.makeNewPit()
+    this.makeNewPit();
     //this.testPit.tiles = tiles;
   }
 }

@@ -7,4 +7,5 @@ export interface TestPitTile {
     textureSrc: string | undefined;
     artefactLayers: Array<number> | undefined;
     clickCount: number;
+    isHovered: boolean;
 }
