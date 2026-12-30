@@ -16,7 +16,7 @@ export class Globals {
         gridResolution: 5,
         numberOfLayers: 10,
         guaranteedArtifacts: 3,
-        currentPit: { tiles: [] },
+        currentPit: { totalArtifacts: 0, tiles: [] },
         collectedArtefacts: [],
         storedArtefacts: [],
         reasearchedArtefacts: [],

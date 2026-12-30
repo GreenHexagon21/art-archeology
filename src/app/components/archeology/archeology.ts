@@ -82,6 +82,7 @@ export class Archeology implements OnDestroy {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.artefactHistroy.push(rmvdArtifact!);
           this.gameGlobalsService.addFunding( Math.floor( rmvdArtifact!.value/2));
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts =- 1;
           console.log(this.gameGlobalsService.gameGlobals.funding);
 
         }, 500);
@@ -95,6 +96,7 @@ export class Archeology implements OnDestroy {
         setTimeout(() => {
           let rmvdArtifact = tile.artefact!.pop();
           this.gameGlobalsService.gameGlobals.collectedArtefacts.push(rmvdArtifact!);
+          this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts =- 1;
         }, 500);
       }
     }
@@ -219,6 +221,7 @@ export class Archeology implements OnDestroy {
         artifactCount++;
       }
     }
+    this.gameGlobalsService.gameGlobals.currentPit.totalArtifacts = artifactCount
 
     //this.testPit.tiles = tiles;
   }
